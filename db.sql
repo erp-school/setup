@@ -9104,7 +9104,7 @@ CREATE TABLE `login_log` (
 
 LOCK TABLES `login_log` WRITE;
 /*!40000 ALTER TABLE `login_log` DISABLE KEYS */;
-INSERT INTO `login_log` VALUES (2701011,1,'2026-2027','2027-01-01 11:26:06','Administrator',1),(2701012,1,'2026-2027','2027-01-01 11:46:10','Administrator',1),(2701013,1,'2026-2027','2027-01-01 12:28:07','Administrator',1),(2701014,1,'2026-2027','2027-01-01 12:28:31','Administrator',1),(2701015,1,'2026-2027','2027-01-01 12:35:23','Administrator',1),(2701016,1,'2026-2027','2027-01-01 12:44:09','Administrator',1),(2701017,1,'2026-2027','2027-01-01 23:09:25','Administrator',1);
+INSERT INTO `login_log` VALUES (2701011,1,'2026-2027','2027-01-01 11:26:06','Administrator',1),(2701012,1,'2026-2027','2027-01-01 11:46:10','Administrator',1),(2701013,1,'2026-2027','2027-01-01 12:28:07','Administrator',1),(2701014,1,'2026-2027','2027-01-01 12:28:31','Administrator',1),(2701015,1,'2026-2027','2027-01-01 12:35:23','Administrator',1),(2701016,1,'2026-2027','2027-01-01 12:44:09','Administrator',1),(2701017,1,'2026-2027','2027-01-01 23:09:25','Administrator',1),(2701021,1,'2025-2026','2027-01-02 23:43:58','Administrator',1),(2701031,1,'2025-2026','2027-01-03 00:10:16','Administrator',1);
 /*!40000 ALTER TABLE `login_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -12220,15 +12220,15 @@ DROP TABLE IF EXISTS `student_daily_attendance`;
 CREATE TABLE `student_daily_attendance` (
   `AttendanceID` int NOT NULL AUTO_INCREMENT,
   `school_id` bigint unsigned NOT NULL,
-  `session` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `class_id` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `admission_number` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `session` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `class_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `admission_number` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `AttendanceDate` date NOT NULL,
-  `status` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'P',
-  `AttendanceMode` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Manual',
-  `intime` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `remarks` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `created_by` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'P',
+  `AttendanceMode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Manual',
+  `intime` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remarks` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_by` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_date` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`AttendanceID`),
   UNIQUE KEY `uq_student_daily_att` (`school_id`,`session`,`admission_number`,`AttendanceDate`)
@@ -12345,14 +12345,14 @@ DROP TABLE IF EXISTS `student_icard_templates`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `student_icard_templates` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `school_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `template_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `PrimaryColor` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#1e3a8a',
-  `SecondaryColor` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#2563eb',
-  `AccentColor` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#f59e0b',
-  `CardTitle` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'STUDENT IDENTITY CARD',
-  `SignLabel` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Principal Sign',
-  `HeaderLayout` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'gradient',
+  `school_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `template_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `PrimaryColor` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#1e3a8a',
+  `SecondaryColor` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#2563eb',
+  `AccentColor` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#f59e0b',
+  `CardTitle` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'STUDENT IDENTITY CARD',
+  `SignLabel` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Principal Sign',
+  `HeaderLayout` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'gradient',
   `ShowSession` tinyint(1) NOT NULL DEFAULT '1',
   `ShowFather` tinyint(1) NOT NULL DEFAULT '1',
   `ShowRollNo` tinyint(1) NOT NULL DEFAULT '1',
@@ -12370,26 +12370,26 @@ CREATE TABLE `student_icard_templates` (
   `ShowAdmissionId` tinyint(1) NOT NULL DEFAULT '1',
   `ShowClass` tinyint(1) NOT NULL DEFAULT '1',
   `ShowFooter` tinyint(1) NOT NULL DEFAULT '1',
-  `CardMode` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'design',
-  `Orientation` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'portrait',
-  `CornerStyle` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'rounded',
+  `CardMode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'design',
+  `Orientation` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'portrait',
+  `CornerStyle` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'rounded',
   `ShowBarcode` tinyint(1) NOT NULL DEFAULT '1',
-  `ValidUpto` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `BackgroundImage` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `BackBackgroundImage` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `ValidUpto` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `BackgroundImage` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `BackBackgroundImage` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `BgOpacity` int NOT NULL DEFAULT '25',
   `ApplyBgToBack` tinyint(1) NOT NULL DEFAULT '0',
-  `BackTitle` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INSTRUCTIONS & RULES',
-  `BackText` text COLLATE utf8mb4_unicode_ci,
-  `BackFooterNote` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Official Institute Card',
-  `PhotoPosition` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'top',
-  `HeaderAlign` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'center',
-  `DetailsAlign` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'left',
+  `BackTitle` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INSTRUCTIONS & RULES',
+  `BackText` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `BackFooterNote` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Official Institute Card',
+  `PhotoPosition` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'top',
+  `HeaderAlign` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'center',
+  `DetailsAlign` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'left',
   `FontScale` int NOT NULL DEFAULT '100',
   `TitleRotation` int NOT NULL DEFAULT '0',
   `DetailsRotation` int NOT NULL DEFAULT '0',
   `DetailsOffsetY` int NOT NULL DEFAULT '0',
-  `WatermarkText` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `WatermarkText` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `WatermarkRotation` int NOT NULL DEFAULT '-30',
   PRIMARY KEY (`id`),
   KEY `idx_icard_school` (`school_id`)
@@ -13206,16 +13206,16 @@ DROP TABLE IF EXISTS `support_tickets`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `support_tickets` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `ticket_no` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_name` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT '',
-  `school_id` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT '',
-  `category` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `priority` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `contact_no` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT '',
-  `subject` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT 'Open',
+  `ticket_no` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `school_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `category` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `priority` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `contact_no` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `subject` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `message` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'Open',
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_st_user` (`user_id`,`created_at`)
@@ -13671,18 +13671,18 @@ DROP TABLE IF EXISTS `timetable_auto_schedule_draft`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `timetable_auto_schedule_draft` (
   `draft_id` int NOT NULL AUTO_INCREMENT,
-  `session_guid` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `session_guid` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `school_id` bigint NOT NULL,
-  `session_name` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tt_id` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `class_id` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `subject_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `teacher_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `room_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `session_name` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tt_id` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `class_id` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subject_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `teacher_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `room_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `day_no` int NOT NULL,
   `period_no` int NOT NULL,
   `is_double` tinyint(1) DEFAULT '0',
-  `status` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'Draft',
+  `status` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'Draft',
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`draft_id`),
   KEY `idx_draft_lookup` (`session_guid`,`school_id`)
@@ -14028,7 +14028,7 @@ CREATE TABLE `user_bookmarks` (
 
 LOCK TABLES `user_bookmarks` WRITE;
 /*!40000 ALTER TABLE `user_bookmarks` DISABLE KEYS */;
-INSERT INTO `user_bookmarks` VALUES (1,'1','1',1,'Dashboard','/software/user/StudentProfile','fas fa-address-card','#2563eb',1,1,'2026-12-31 23:25:45'),(3,'1','1',1,'My Profile','/modules/user/profile','fa-solid fa-user-circle','#7c3aed',3,1,'2026-12-31 23:25:45'),(4,'1','1',1,'Messages','/modules/user/message','fas fa-envelope','#db2777',4,1,'2026-12-31 23:25:45');
+INSERT INTO `user_bookmarks` VALUES (1,'1','1',1,'Dashboard','/main','fas fa-address-card','#2563eb',1,1,'2026-12-31 23:25:45'),(3,'1','1',1,'My Profile','/modules/user/profile','fa-solid fa-user-circle','#7c3aed',3,1,'2026-12-31 23:25:45'),(4,'1','1',1,'Messages','/modules/user/message','fas fa-envelope','#db2777',4,1,'2026-12-31 23:25:45');
 /*!40000 ALTER TABLE `user_bookmarks` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -14201,7 +14201,7 @@ CREATE TABLE `user_master` (
 
 LOCK TABLES `user_master` WRITE;
 /*!40000 ALTER TABLE `user_master` DISABLE KEYS */;
-INSERT INTO `user_master` VALUES (1,'Admin','GALNRXwVVIIuN+O9F5ov1sRNZdl3lmiLfGkNqrzrR+rYfeLk',0,1,'Administrator',_binary '',_binary '\0',1,NULL,NULL,NULL,NULL,NULL,'1','/Main/transportation','2025-2026');
+INSERT INTO `user_master` VALUES (1,'Admin','GALNRXwVVIIuN+O9F5ov1sRNZdl3lmiLfGkNqrzrR+rYfeLk',0,1,'Administrator',_binary '',_binary '\0',1,NULL,NULL,NULL,NULL,NULL,'1','/Main/main.aspx','2025-2026');
 /*!40000 ALTER TABLE `user_master` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -14707,4 +14707,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2027-01-02 23:00:27
+-- Dump completed on 2027-01-03  0:35:26
