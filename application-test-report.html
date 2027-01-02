@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application QA Report - 2027-01-02</title>
+  <style>
+    :root { color-scheme: light; --ink: #172033; --muted: #5d687a; --line: #d8e0eb; --bg: #f4f7fb; --card: #fff; --ok: #147a48; --warn: #9a5b00; --accent: #2857a4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Segoe UI", Arial, sans-serif; }
+    main { max-width: 1160px; margin: 32px auto; padding: 0 20px 36px; }
+    h1 { margin: 0 0 6px; font-size: 30px; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    p { margin: 7px 0; }
+    .subtle, small { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 22px 0; }
+    .card, section { border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    .card { padding: 16px; }
+    .card strong { display: block; color: var(--accent); font-size: 24px; }
+    section { margin: 16px 0; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f1f5fa; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    code { overflow-wrap: anywhere; color: #293b59; }
+    .pass { color: var(--ok); font-weight: 650; }
+    .watch { color: var(--warn); font-weight: 650; }
+    .callout { border-left: 4px solid var(--accent); padding: 10px 14px; background: #f1f6ff; }
+    ul { margin: 8px 0; padding-left: 22px; }
+    @media (max-width: 720px) { main { margin-top: 18px; padding: 0 12px 24px; } section { overflow-x: auto; padding: 14px; } table { min-width: 680px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Full Application QA Report</h1>
+    <p class="subtle">Post-login functional and route audit · 2 January 2027 · Target: <a href="https://localhost:44300/">https://localhost:44300/</a></p>
+    <p>Authenticated navigation and representative create/edit flows were tested without editing existing business records. Print buttons and print workflows were intentionally excluded.</p>
+  </header>
+
+  <div class="cards" aria-label="Test summary">
+    <div class="card"><strong>356 / 356</strong><span>in-app routes returned HTTP 200 in the route sweep</span></div>
+    <div class="card"><strong>376</strong><span>API responses observed; 374 had timing data</span></div>
+    <div class="card"><strong>87 ms</strong><span>API response-time median (p50)</span></div>
+    <div class="card"><strong>208 ms</strong><span>API response-time p95; maximum 514 ms</span></div>
+    <div class="card"><strong>0</strong><span>remaining confirmed functional failures after fixes and retests</span></div>
+  </div>
+
+  <section>
+    <h2>Coverage and results</h2>
+    <table>
+      <thead><tr><th>Area</th><th>Coverage</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Page loading</td><td>356 unique routes discovered from authenticated in-app navigation; page response checked.</td><td class="pass">All returned HTTP 200. A small set of timeout observations from rapid navigation was retried successfully.</td></tr>
+        <tr><td>Forms and required fields</td><td>119 Add actions exercised; 109 exposed Save; 92 produced a measurable form-state change. Empty-form validation was checked on registration/admission and Message Board.</td><td class="pass">No validator exceptions. Registration/admission client validation blocked empty submission; Message Board rejected an empty save with “Please Enter Message Subject.”</td></tr>
+        <tr><td>Buttons and tabs</td><td>Add New, Save, and List were checked on relevant CRUD pages. Five tabs each were clicked on Registration and Student Admission; six additional tab controls were exercised in the initial sweep.</td><td class="pass">Retested actions completed without script errors. All ten Registration/Student Admission tabs activated.</td></tr>
+        <tr><td>CRUD</td><td>Department master: temporary record create, update (including parent department), and delete.</td><td class="pass">All operations passed after the SQL fix; temporary record was removed. No existing record was changed.</td></tr>
+        <tr><td>Console and network</td><td>Console, failed requests, and browser errors monitored during the route sweep and focused retests.</td><td class="pass">No remaining console errors/warnings or failed requests on focused retests. Initial toolkit errors are detailed below.</td></tr>
+        <tr><td>API timing</td><td>376 responses; 374 measured.</td><td class="pass">p50 87 ms, p95 208 ms, max 514 ms; none exceeded 2 seconds.</td></tr>
+        <tr><td>Print controls</td><td>Excluded by request.</td><td>Not tested or activated.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Focused route checks and retests</h2>
+    <table>
+      <thead><tr><th>Route / page</th><th>Checks</th><th>Observed result</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>/configuration/message_board</code></td>
+          <td>Add New, empty Save, List; console and request monitoring.</td>
+          <td class="pass">Add and List completed. Empty Save was rejected with the required-subject message. Zero console errors or failed requests after the shared postback fix.</td>
+        </tr>
+        <tr>
+          <td><code>/admission/student_admission</code></td>
+          <td>Add New, empty validation, five section tabs.</td>
+          <td class="pass">Entry view opened; empty validation returned invalid; all five tabs activated. No console errors or failed requests.</td>
+        </tr>
+        <tr>
+          <td><code>/pre_admission/registration</code></td>
+          <td>Add New, empty validation, five section tabs.</td>
+          <td class="pass">Entry view opened; empty validation returned invalid; all five tabs activated. No console errors or failed requests.</td>
+        </tr>
+        <tr>
+          <td><code>/library/book_master</code></td>
+          <td>Add New and toolkit script monitoring.</td>
+          <td class="pass">Entry view opened with HTTP 200; no console errors or failed requests.</td>
+        </tr>
+        <tr>
+          <td><code>/pre_admission/form_sale</code>, <code>/inventory/purchase</code>, <code>/inventory/sale</code></td>
+          <td>Add New and entry-form rendering.</td>
+          <td class="pass">All three entry forms opened with HTTP 200 on focused retry; no console errors or failed requests.</td>
+        </tr>
+        <tr>
+          <td><code>/payroll/salary</code></td>
+          <td>Page load and server/client error monitoring.</td>
+          <td class="pass">HTTP 200 on retry, no console errors or failed requests. One async server message observed during the rapid broad sweep did not recur.</td>
+        </tr>
+        <tr>
+          <td><code>/admission/student_detail</code></td>
+          <td>Page load repeated in isolation.</td>
+          <td class="watch">One load took about 21.7 seconds during the sweep; the isolated repeat loaded in about 0.24 seconds (HTTP 200), with no console or network error. This latency spike was not reproducible.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="callout"><strong>Audit interpretation:</strong> The broad Add-state detector produced 26 heuristic flags, mostly because unchanged visible fields do not prove a failed action (some pages were already in their entry view). Focused retries were used for timeouts and the routes with actual script/server errors. No confirmed functional failure remains.</p>
+  </section>
+
+  <section>
+    <h2>Failures found and fixes applied</h2>
+    <table>
+      <thead><tr><th>Finding</th><th>Fix</th><th>Retest</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Department update used nonexistent column <code>C_DM_Under</code>.</td>
+          <td>Changed the update SQL to use the schema column <code>dm_under</code>.</td>
+          <td class="pass">Create, update (including parent), and delete passed; test record removed. BrijLogic Release build succeeded.</td>
+        </tr>
+        <tr>
+          <td>AjaxControlToolkit duplicate-type registration occurred when CRUD actions caused partial postbacks on toolkit-backed pages, including Message Board and Student Admission.</td>
+          <td>CRUD Add/Save/Edit/List now use full postbacks when the page contains AjaxControlToolkit controls; removed the conflicting explicit async List trigger. Non-toolkit pages retain existing async Save/Edit behavior. Print behavior was not changed.</td>
+          <td class="pass">Message Board Add, empty Save, and List; Student Admission Add; Registration Add; and Library Book Master Add completed without toolkit errors.</td>
+        </tr>
+        <tr>
+          <td>Broad-sweep navigation timeouts and one payroll async error appeared under rapid sequential navigation.</td>
+          <td>Retried affected pages individually; no speculative application changes were made where the issue did not reproduce.</td>
+          <td class="pass">Focused retries returned HTTP 200 and reported no failed requests or console errors. Student Detail retained one non-reproducible latency spike, noted above.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Remaining failed cases</h2>
+    <p class="pass">None confirmed. The non-reproducible Student Detail first-load latency is retained as a performance watch item, not a repeatable functional failure.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -83,7 +83,7 @@ DROP TABLE IF EXISTS `account_transaction`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `account_transaction` (
   `am_auto` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `am_voucherno` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `am_voucherno` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `am_date` datetime DEFAULT NULL,
   `am_narration` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `am_vtype` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -116,7 +116,7 @@ DROP TABLE IF EXISTS `account_transaction_detail`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `account_transaction_detail` (
   `at_auto` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `at_voucherno` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `at_voucherno` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `at_status` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `at_accode` int unsigned DEFAULT NULL,
   `at_dramt` decimal(12,2) DEFAULT NULL,
@@ -5819,6 +5819,34 @@ INSERT INTO `friend_request` VALUES (1,16,'16','2025-04-07 00:00:00',1,0,'2025-0
 UNLOCK TABLES;
 
 --
+-- Table structure for table `front_office_activity_log`
+--
+
+DROP TABLE IF EXISTS `front_office_activity_log`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `front_office_activity_log` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ActivityType` varchar(100) NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `EventTime` datetime DEFAULT CURRENT_TIMESTAMP,
+  `Actor` varchar(100) DEFAULT '',
+  `school_id` varchar(50) NOT NULL,
+  `session` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `front_office_activity_log`
+--
+
+LOCK TABLES `front_office_activity_log` WRITE;
+/*!40000 ALTER TABLE `front_office_activity_log` DISABLE KEYS */;
+/*!40000 ALTER TABLE `front_office_activity_log` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `front_office_appointment`
 --
 
@@ -5889,6 +5917,44 @@ CREATE TABLE `front_office_complaint` (
 LOCK TABLES `front_office_complaint` WRITE;
 /*!40000 ALTER TABLE `front_office_complaint` DISABLE KEYS */;
 /*!40000 ALTER TABLE `front_office_complaint` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `front_office_courier`
+--
+
+DROP TABLE IF EXISTS `front_office_courier`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `front_office_courier` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `TrackingNo` varchar(100) DEFAULT '',
+  `CourierType` varchar(50) DEFAULT 'Incoming',
+  `CourierCompany` varchar(100) DEFAULT '',
+  `FromSender` varchar(150) DEFAULT '',
+  `ToRecipient` varchar(150) DEFAULT '',
+  `Department` varchar(100) DEFAULT '',
+  `record_date` date NOT NULL,
+  `status` varchar(50) DEFAULT 'Received Today',
+  `ItemDescription` varchar(255) DEFAULT '',
+  `ReceivedBy` varchar(100) DEFAULT '',
+  `DeliveredDate` datetime DEFAULT NULL,
+  `remark` varchar(255) DEFAULT '',
+  `school_id` varchar(50) NOT NULL,
+  `session` varchar(50) NOT NULL,
+  `created_by` varchar(50) DEFAULT '',
+  `created_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `front_office_courier`
+--
+
+LOCK TABLES `front_office_courier` WRITE;
+/*!40000 ALTER TABLE `front_office_courier` DISABLE KEYS */;
+/*!40000 ALTER TABLE `front_office_courier` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -6022,6 +6088,43 @@ CREATE TABLE `front_office_parent_visit` (
 LOCK TABLES `front_office_parent_visit` WRITE;
 /*!40000 ALTER TABLE `front_office_parent_visit` DISABLE KEYS */;
 /*!40000 ALTER TABLE `front_office_parent_visit` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `front_office_phone_call`
+--
+
+DROP TABLE IF EXISTS `front_office_phone_call`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `front_office_phone_call` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `CallerName` varchar(150) NOT NULL,
+  `phone` varchar(50) NOT NULL,
+  `CallType` varchar(50) DEFAULT 'Incoming',
+  `CallDate` date NOT NULL,
+  `CallTime` varchar(50) DEFAULT '',
+  `purpose` varchar(255) DEFAULT '',
+  `status` varchar(50) DEFAULT 'Completed',
+  `FollowUpRequired` tinyint(1) DEFAULT '0',
+  `FollowUpDate` date DEFAULT NULL,
+  `assigned_to` varchar(150) DEFAULT '',
+  `remark` text,
+  `school_id` varchar(50) NOT NULL,
+  `session` varchar(50) NOT NULL,
+  `created_by` varchar(50) DEFAULT '',
+  `created_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `front_office_phone_call`
+--
+
+LOCK TABLES `front_office_phone_call` WRITE;
+/*!40000 ALTER TABLE `front_office_phone_call` DISABLE KEYS */;
+/*!40000 ALTER TABLE `front_office_phone_call` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -9320,7 +9423,9 @@ CREATE TABLE `message` (
   `p_status` bit(1) DEFAULT NULL,
   `df_status` int DEFAULT '0',
   `date_status` int DEFAULT '0',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `idx_message_recipient_read_date` (`to_id`,`read_status`,`date_status`),
+  KEY `idx_message_sender_deleted` (`from_id`,`df_status`)
 ) ENGINE=InnoDB AUTO_INCREMENT=76 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -9552,7 +9657,7 @@ DROP TABLE IF EXISTS `pass_criteria_grade`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `pass_criteria_grade` (
-  `auto_number` bigint unsigned DEFAULT NULL,
+  `auto_number` bigint unsigned NOT NULL AUTO_INCREMENT,
   `minimum_percentage` bigint DEFAULT NULL,
   `maximum_percentage` bigint DEFAULT NULL,
   `grade` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -9560,9 +9665,10 @@ CREATE TABLE `pass_criteria_grade` (
   `record_date` datetime DEFAULT NULL,
   `session` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_id` bigint unsigned DEFAULT NULL,
+  PRIMARY KEY (`auto_number`),
   KEY `idx_user_id` (`user_id`),
   KEY `idx_school_session` (`school_id`,`session`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -9571,8 +9677,39 @@ CREATE TABLE `pass_criteria_grade` (
 
 LOCK TABLES `pass_criteria_grade` WRITE;
 /*!40000 ALTER TABLE `pass_criteria_grade` DISABLE KEYS */;
-INSERT INTO `pass_criteria_grade` VALUES (NULL,1,100,'A',1,'2026-01-05 00:00:00','2025-2026',2010);
+INSERT INTO `pass_criteria_grade` VALUES (1,80,100,'A',1,'2026-01-05 00:00:00','2025-2026',2010);
 /*!40000 ALTER TABLE `pass_criteria_grade` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `pass_criteria_grade1`
+--
+
+DROP TABLE IF EXISTS `pass_criteria_grade1`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `pass_criteria_grade1` (
+  `auto_number` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `minimum_percentage` bigint DEFAULT NULL,
+  `maximum_percentage` bigint DEFAULT NULL,
+  `grade` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `school_id` bigint unsigned DEFAULT NULL,
+  `record_date` datetime DEFAULT NULL,
+  `session` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_id` bigint unsigned DEFAULT NULL,
+  PRIMARY KEY (`auto_number`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_school_session` (`school_id`,`session`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pass_criteria_grade1`
+--
+
+LOCK TABLES `pass_criteria_grade1` WRITE;
+/*!40000 ALTER TABLE `pass_criteria_grade1` DISABLE KEYS */;
+/*!40000 ALTER TABLE `pass_criteria_grade1` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -10362,7 +10499,7 @@ CREATE TABLE `report_header` (
 
 LOCK TABLES `report_header` WRITE;
 /*!40000 ALTER TABLE `report_header` DISABLE KEYS */;
-INSERT INTO `report_header` VALUES (1,'<p style=\"margin: 0px; text-align: center;\"><span style=\"font-size: 24pt; font-weight: bold;\">School Name</span></p>\r\n<p style=\"margin: 0px; text-align: center;\">Address</p>\r\n<p style=\"margin: 0px; text-align: right;\"><span style=\"font-size: 8pt;\"><b>S</b>ession : Session</span></p>\r\n<p style=\"margin: 0px; text-align: center;\"><span style=\"font-weight: bold;\">Report Title</span><br />\r\n</p>',472,'2025-05-07 00:00:00','2025-2026',1);
+INSERT INTO `report_header` VALUES (1,'<p class=\"ql-align-center\">[School Name]\n</p><p style=\"margin: 0px; text-align: center;\">[Address]</p><p>\n</p><p style=\"margin: 0px; text-align: right;\"><strong>S</strong>ession : [Session]</p><p>\n</p><p style=\"margin: 0px; text-align: center;\">[Report Title]\n</p>',472,'2025-05-07 00:00:00','2025-2026',1);
 /*!40000 ALTER TABLE `report_header` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -12074,6 +12211,40 @@ INSERT INTO `student_certificate` VALUES (1,'1','Character','2025-08-02',NULL,1,
 UNLOCK TABLES;
 
 --
+-- Table structure for table `student_daily_attendance`
+--
+
+DROP TABLE IF EXISTS `student_daily_attendance`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `student_daily_attendance` (
+  `AttendanceID` int NOT NULL AUTO_INCREMENT,
+  `school_id` bigint unsigned NOT NULL,
+  `session` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `class_id` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `admission_number` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `AttendanceDate` date NOT NULL,
+  `status` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'P',
+  `AttendanceMode` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Manual',
+  `intime` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remarks` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_by` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`AttendanceID`),
+  UNIQUE KEY `uq_student_daily_att` (`school_id`,`session`,`admission_number`,`AttendanceDate`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `student_daily_attendance`
+--
+
+LOCK TABLES `student_daily_attendance` WRITE;
+/*!40000 ALTER TABLE `student_daily_attendance` DISABLE KEYS */;
+/*!40000 ALTER TABLE `student_daily_attendance` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `student_exam`
 --
 
@@ -12163,6 +12334,75 @@ CREATE TABLE `student_exam_info` (
 LOCK TABLES `student_exam_info` WRITE;
 /*!40000 ALTER TABLE `student_exam_info` DISABLE KEYS */;
 /*!40000 ALTER TABLE `student_exam_info` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `student_icard_templates`
+--
+
+DROP TABLE IF EXISTS `student_icard_templates`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `student_icard_templates` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `school_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `template_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `PrimaryColor` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#1e3a8a',
+  `SecondaryColor` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#2563eb',
+  `AccentColor` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#f59e0b',
+  `CardTitle` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'STUDENT IDENTITY CARD',
+  `SignLabel` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Principal Sign',
+  `HeaderLayout` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'gradient',
+  `ShowSession` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowFather` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowRollNo` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowDob` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowContact` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowAddress` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowBackSide` tinyint(1) NOT NULL DEFAULT '1',
+  `IsSelected` tinyint(1) NOT NULL DEFAULT '0',
+  `CreatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `ShowFrontHeader` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowBackHeader` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowRibbon` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowPhoto` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowStudentName` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowAdmissionId` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowClass` tinyint(1) NOT NULL DEFAULT '1',
+  `ShowFooter` tinyint(1) NOT NULL DEFAULT '1',
+  `CardMode` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'design',
+  `Orientation` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'portrait',
+  `CornerStyle` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'rounded',
+  `ShowBarcode` tinyint(1) NOT NULL DEFAULT '1',
+  `ValidUpto` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `BackgroundImage` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `BackBackgroundImage` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `BgOpacity` int NOT NULL DEFAULT '25',
+  `ApplyBgToBack` tinyint(1) NOT NULL DEFAULT '0',
+  `BackTitle` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INSTRUCTIONS & RULES',
+  `BackText` text COLLATE utf8mb4_unicode_ci,
+  `BackFooterNote` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Official Institute Card',
+  `PhotoPosition` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'top',
+  `HeaderAlign` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'center',
+  `DetailsAlign` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'left',
+  `FontScale` int NOT NULL DEFAULT '100',
+  `TitleRotation` int NOT NULL DEFAULT '0',
+  `DetailsRotation` int NOT NULL DEFAULT '0',
+  `DetailsOffsetY` int NOT NULL DEFAULT '0',
+  `WatermarkText` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `WatermarkRotation` int NOT NULL DEFAULT '-30',
+  PRIMARY KEY (`id`),
+  KEY `idx_icard_school` (`school_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `student_icard_templates`
+--
+
+LOCK TABLES `student_icard_templates` WRITE;
+/*!40000 ALTER TABLE `student_icard_templates` DISABLE KEYS */;
+/*!40000 ALTER TABLE `student_icard_templates` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -12958,6 +13198,40 @@ INSERT INTO `subject_master` VALUES ('15','PERSONALITY DEVELOPMENT','PD','0',163
 UNLOCK TABLES;
 
 --
+-- Table structure for table `support_tickets`
+--
+
+DROP TABLE IF EXISTS `support_tickets`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `support_tickets` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ticket_no` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_name` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `school_id` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `category` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `priority` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `contact_no` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `subject` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT 'Open',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_st_user` (`user_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `support_tickets`
+--
+
+LOCK TABLES `support_tickets` WRITE;
+/*!40000 ALTER TABLE `support_tickets` DISABLE KEYS */;
+/*!40000 ALTER TABLE `support_tickets` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `syllabus`
 --
 
@@ -13104,6 +13378,55 @@ CREATE TABLE `system_permission_request` (
 LOCK TABLES `system_permission_request` WRITE;
 /*!40000 ALTER TABLE `system_permission_request` DISABLE KEYS */;
 /*!40000 ALTER TABLE `system_permission_request` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tablefield`
+--
+
+DROP TABLE IF EXISTS `tablefield`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `tablefield` (
+  `TableID` bigint DEFAULT NULL,
+  `field_name` varchar(255) DEFAULT NULL,
+  `ddType` varchar(255) DEFAULT NULL,
+  `DefaultValue` varchar(255) DEFAULT NULL,
+  `NNULL` varchar(255) DEFAULT NULL,
+  `NKey` varchar(255) DEFAULT NULL,
+  `NExtra` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tablefield`
+--
+
+LOCK TABLES `tablefield` WRITE;
+/*!40000 ALTER TABLE `tablefield` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tablefield` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tablesname`
+--
+
+DROP TABLE IF EXISTS `tablesname`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `tablesname` (
+  `id` int DEFAULT NULL,
+  `table_name` varchar(2000) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tablesname`
+--
+
+LOCK TABLES `tablesname` WRITE;
+/*!40000 ALTER TABLE `tablesname` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tablesname` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -13337,6 +13660,42 @@ LOCK TABLES `timetable` WRITE;
 /*!40000 ALTER TABLE `timetable` DISABLE KEYS */;
 INSERT INTO `timetable` VALUES ('1','1',3,1,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,1),('1','1',3,2,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,2),('1','1',3,3,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,3),('1','1',3,4,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,4),('1','1',3,5,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,5),('1','1',3,6,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,6),('1','1',3,7,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,7),('1','1',4,1,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,8),('1','1',4,2,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,9),('1','1',4,3,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,10),('1','1',4,4,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,11),('1','1',4,5,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,12),('1','1',4,6,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,13),('1','1',4,7,'25','1',NULL,1,'2025-11-24 12:55:12','2025-2026',1,14);
 /*!40000 ALTER TABLE `timetable` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `timetable_auto_schedule_draft`
+--
+
+DROP TABLE IF EXISTS `timetable_auto_schedule_draft`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `timetable_auto_schedule_draft` (
+  `draft_id` int NOT NULL AUTO_INCREMENT,
+  `session_guid` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `school_id` bigint NOT NULL,
+  `session_name` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tt_id` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `class_id` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subject_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `teacher_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `room_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `day_no` int NOT NULL,
+  `period_no` int NOT NULL,
+  `is_double` tinyint(1) DEFAULT '0',
+  `status` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'Draft',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`draft_id`),
+  KEY `idx_draft_lookup` (`session_guid`,`school_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `timetable_auto_schedule_draft`
+--
+
+LOCK TABLES `timetable_auto_schedule_draft` WRITE;
+/*!40000 ALTER TABLE `timetable_auto_schedule_draft` DISABLE KEYS */;
+/*!40000 ALTER TABLE `timetable_auto_schedule_draft` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -13842,7 +14201,7 @@ CREATE TABLE `user_master` (
 
 LOCK TABLES `user_master` WRITE;
 /*!40000 ALTER TABLE `user_master` DISABLE KEYS */;
-INSERT INTO `user_master` VALUES (1,'Admin','GALNRXwVVIIuN+O9F5ov1sRNZdl3lmiLfGkNqrzrR+rYfeLk',0,1,'Administrator',_binary '',_binary '\0',1,NULL,NULL,NULL,NULL,NULL,'1','/Main/configuration','2026-2027');
+INSERT INTO `user_master` VALUES (1,'Admin','GALNRXwVVIIuN+O9F5ov1sRNZdl3lmiLfGkNqrzrR+rYfeLk',0,1,'Administrator',_binary '',_binary '\0',1,NULL,NULL,NULL,NULL,NULL,'1','/Main/transportation','2025-2026');
 /*!40000 ALTER TABLE `user_master` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -13989,7 +14348,7 @@ CREATE TABLE `user_setting` (
 
 LOCK TABLES `user_setting` WRITE;
 /*!40000 ALTER TABLE `user_setting` DISABLE KEYS */;
-INSERT INTO `user_setting` VALUES ('Chat Window','false',1,'2027-01-01 12:29:00','2026-2027',1,1),('Chat Window','false',1,'2027-01-01 12:29:00','2026-2027',1,2),('Chat Window','false',1,'2027-01-01 12:29:00','2026-2027',1,3),('Show Bookmarks','true',1,'2027-01-01 11:28:18','2026-2027',1,4),('Master Page','~/MasterPage/LeftMasterPage.master',1,'2027-01-01 12:29:00','2026-2027',1,5),('Theme','light',1,'2027-01-01 12:29:00','2026-2027',1,6),('Table Density','comfortable',1,'2027-01-01 12:29:00','2026-2027',1,7),('Page Load Meter','false',1,'2027-01-01 12:29:00','2026-2027',1,8),('Date Format','dd/MM/yyyy',1,'2027-01-01 12:29:00','2026-2027',1,9),('Currency','₹',1,'2027-01-01 12:29:00','2026-2027',1,10),('InApp Alerts','true',1,'2027-01-01 12:29:00','2026-2027',1,11),('Sound Alerts','true',1,'2027-01-01 12:29:00','2026-2027',1,12),('Email Digest','false',1,'2027-01-01 12:29:00','2026-2027',1,13),('Inactivity Timeout','30',1,'2027-01-01 12:29:00','2026-2027',1,14),('Remember Module','true',1,'2027-01-01 12:29:00','2026-2027',1,15);
+INSERT INTO `user_setting` VALUES ('Chat Window','false',1,'2027-01-01 12:29:00','2026-2027',1,1),('Chat Window','false',1,'2027-01-01 12:29:00','2026-2027',1,2),('Chat Window','false',1,'2027-01-02 22:59:00','2025-2026',1,3),('Show Bookmarks','true',1,'2027-01-01 11:28:18','2026-2027',1,4),('Master Page','~/MasterPage/LeftMasterPage.master',1,'2027-01-02 22:59:00','2025-2026',1,5),('Theme','light',1,'2027-01-02 22:59:00','2025-2026',1,6),('Table Density','comfortable',1,'2027-01-02 22:59:00','2025-2026',1,7),('Page Load Meter','false',1,'2027-01-02 22:59:00','2025-2026',1,8),('Date Format','dd/MM/yyyy',1,'2027-01-02 22:59:00','2025-2026',1,9),('Currency','â‚¹',1,'2027-01-02 22:59:00','2025-2026',1,10),('InApp Alerts','true',1,'2027-01-02 22:59:00','2025-2026',1,11),('Sound Alerts','true',1,'2027-01-02 22:59:00','2025-2026',1,12),('Email Digest','false',1,'2027-01-02 22:59:00','2025-2026',1,13),('Inactivity Timeout','30',1,'2027-01-02 22:59:00','2025-2026',1,14),('Remember Module','true',1,'2027-01-02 22:59:00','2025-2026',1,15);
 /*!40000 ALTER TABLE `user_setting` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -14348,4 +14707,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2027-01-01 23:09:41
+-- Dump completed on 2027-01-02 23:00:27
